@@ -143,6 +143,20 @@ test('invalid input returns 400', async () => {
   assert.equal(res.body.error, 'Date does not match format YYYY-MM-DD: bogus');
 });
 
+test('a date before the year 100 returns 400', async () => {
+  for (const path of [
+    '/leyning?start=0050-02-21&end=0050-12-03',
+    '/learning?start=0099-12-31&end=0100-01-02&dcc=1',
+    '/shabbatTorahReading?date=0050-03-01',
+  ]) {
+    const res = await get(path);
+    assert.equal(res.status, 400, path);
+    assert.match(res.body.error, /^Year must be 100 or later: 00/, path);
+  }
+  const ok = await get('/leyning?start=0100-01-01&end=0100-01-07');
+  assert.equal(ok.status, 200);
+});
+
 test('SIGTERM shuts down cleanly and removes the socket', async () => {
   const exited = new Promise((resolve) => child.once('exit', (code) => resolve(code)));
   child.kill('SIGTERM');

@@ -1,6 +1,6 @@
 {
   "name": "readings-svc",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Daily Learning and Torah Reading (Leyning) microservice",
   "homepage": "https://github.com/hebcal/readings-svc#readme",
   "bugs": {
@@ -22,9 +22,9 @@
   "dependencies": {
     "@hebcal/core": "^6.16.1",
     "@hebcal/learning": "^6.13.2",
-    "@hebcal/leyning": "^10.1.0",
+    "@hebcal/leyning": "^10.1.1",
     "@hebcal/locales": "^7.0.0",
-    "@hebcal/rest-api": "^7.3.3",
+    "@hebcal/rest-api": "^7.3.4",
     "@hebcal/triennial": "^6.4.1",
     "quick-lru": "^8.0.0"
   },

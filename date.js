@@ -1,7 +1,9 @@
 export const reIsoDate = /^\d\d\d\d-\d\d-\d\d/;
 
 /**
- * Parse a string YYYY-MM-DD and return Date
+ * Parse a string YYYY-MM-DD and return Date. Years before 100 are rejected:
+ * no reading or learning schedule is meaningful for them, and @hebcal/core
+ * switches the weekly portion and daily learning off there.
  * @param {string} str
  * @return {Date}
  */
@@ -10,13 +12,12 @@ export function isoDateStringToDate(str) {
     throw new SyntaxError(`Date does not match format YYYY-MM-DD: ${str}`);
   }
   const yy = Number.parseInt(str, 10);
+  if (yy < 100) {
+    throw new RangeError(`Year must be 100 or later: ${str}`);
+  }
   const mm = Number.parseInt(str.substring(5, 7), 10);
   const dd = Number.parseInt(str.substring(8, 10), 10);
-  const dt = new Date(yy, mm - 1, dd);
-  if (yy < 100) {
-    dt.setFullYear(yy);
-  }
-  return dt;
+  return new Date(yy, mm - 1, dd);
 }
 
 /**
