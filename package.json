@@ -20,7 +20,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@hebcal/core": "^6.16.1",
+    "@hebcal/core": "^6.17.0",
     "@hebcal/learning": "^6.13.2",
     "@hebcal/leyning": "^10.1.1",
     "@hebcal/locales": "^7.0.0",
