@@ -20,7 +20,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@hebcal/core": "^6.17.0",
+    "@hebcal/core": "^6.17.2",
     "@hebcal/learning": "^6.13.2",
     "@hebcal/leyning": "^10.1.1",
     "@hebcal/locales": "^7.0.0",
@@ -29,6 +29,6 @@
     "quick-lru": "^8.0.0"
   },
   "devDependencies": {
-    "oxlint": "^1.95.0"
+    "oxlint": "^1.98.0"
   }
 }
