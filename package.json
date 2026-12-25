@@ -1,6 +1,6 @@
 {
   "name": "readings-svc",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Daily Learning microservice",
   "homepage": "https://github.com/hebcal/readings-svc#readme",
   "bugs": {
