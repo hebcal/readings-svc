@@ -1,5 +1,5 @@
 [Unit]
-Description=hebcal readings-svc (leyning and daily learning) microservice
+Description=hebcal readings-svc (daily learning) microservice
 Documentation=https://github.com/hebcal/readings-svc
 After=network.target
 

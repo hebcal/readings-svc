@@ -2,8 +2,8 @@ export const reIsoDate = /^\d\d\d\d-\d\d-\d\d/;
 
 /**
  * Parse a string YYYY-MM-DD and return Date. Years before 100 are rejected:
- * no reading or learning schedule is meaningful for them, and @hebcal/core
- * switches the weekly portion and daily learning off there.
+ * no learning schedule is meaningful for them, and @hebcal/core switches daily
+ * learning off there.
  * @param {string} str
  * @return {Date}
  */

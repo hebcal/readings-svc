@@ -110,27 +110,6 @@ test('GET /learning Tanya Yomi', async () => {
   assert.equal(res.body.items[0].title_orig, 'Likkutei Amarim, Compiler\'s Foreword 1');
 });
 
-test('GET /shabbatTorahReading', async () => {
-  const res = await get('/shabbatTorahReading?date=2026-01-10');
-  assert.equal(res.status, 200);
-  assert.equal(res.body.name.en, 'Shemot');
-  assert.equal(res.body.summary, 'Exodus 1:1-6:1');
-  assert.equal(res.body.haftara, 'Isaiah 27:6-28:13, 29:22-23');
-});
-
-test('GET /leyning', async () => {
-  const res = await get('/leyning?start=2026-01-10&end=2026-01-10');
-  assert.equal(res.status, 200);
-  assert.equal(res.body.items.length, 1);
-  const item = res.body.items[0];
-  assert.equal(item.title, 'Parashat Shemot');
-  assert.equal(item.leyning.torah, 'Exodus 1:1-6:1');
-  assert.equal(item.leyning.triennial['1'], 'Exodus 1:1-1:7');
-  assert.equal(item.link, undefined);
-  assert.equal(item.memo, undefined);
-  assert.equal(item.hebrew, undefined);
-});
-
 test('unknown path returns 404', async () => {
   const res = await get('/nope');
   assert.equal(res.status, 404);
@@ -138,22 +117,21 @@ test('unknown path returns 404', async () => {
 });
 
 test('invalid input returns 400', async () => {
-  const res = await get('/leyning?start=bogus&end=2026-01-10');
+  const res = await get('/learning?start=bogus&end=2026-01-10');
   assert.equal(res.status, 400);
   assert.equal(res.body.error, 'Date does not match format YYYY-MM-DD: bogus');
 });
 
 test('a date before the year 100 returns 400', async () => {
   for (const path of [
-    '/leyning?start=0050-02-21&end=0050-12-03',
+    '/learning?start=0050-02-21&end=0050-12-03&F=on',
     '/learning?start=0099-12-31&end=0100-01-02&dcc=1',
-    '/shabbatTorahReading?date=0050-03-01',
   ]) {
     const res = await get(path);
     assert.equal(res.status, 400, path);
     assert.match(res.body.error, /^Year must be 100 or later: 00/, path);
   }
-  const ok = await get('/leyning?start=0100-01-01&end=0100-01-07');
+  const ok = await get('/learning?start=0100-01-01&end=0100-01-07');
   assert.equal(ok.status, 200);
 });
 
