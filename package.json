@@ -1,6 +1,6 @@
 {
   "name": "readings-svc",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Daily Learning microservice",
   "homepage": "https://github.com/hebcal/readings-svc#readme",
   "bugs": {
@@ -14,7 +14,7 @@
   "author": "Michael J. Radwin (https://github.com/mjradwin)",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "main": "index.js",
   "scripts": {
@@ -23,12 +23,12 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@hebcal/core": "^7.0.0",
-    "@hebcal/hdate": "^0.24.0",
+    "@hebcal/core": "^7.0.1",
+    "@hebcal/hdate": "^0.24.1",
     "@hebcal/learning": "^6.14.0",
     "@hebcal/locales": "^7.1.0"
   },
   "devDependencies": {
-    "oxlint": "^1.98.0"
+    "oxlint": "^1.100.0"
   }
 }
