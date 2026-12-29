@@ -1,27 +1,26 @@
 import '@hebcal/locales';
-import '@hebcal/learning';
+import '@hebcal/learning/arukhHaShulchanYomi';
+import '@hebcal/learning/chofetzChaim';
+import '@hebcal/learning/dirshuAmudYomi';
+import '@hebcal/learning/dirshuDafHalacha';
+import '@hebcal/learning/kitzurShulchanAruch';
+import '@hebcal/learning/seferHaMitzvot';
+import '@hebcal/learning/shemiratHaLashon';
+import '@hebcal/learning/tanyaYomi';
 import {calendar} from '@hebcal/core';
-import {eventsToClassicApi} from '@hebcal/rest-api';
+import {isoDateString} from '@hebcal/hdate';
 import {getStartAndEnd} from './date.js';
 
+/**
+ * The series hebcal-api-go has no native schedule for. Each needs its
+ * `@hebcal/learning/<name>` import above, which registers the schedule. The
+ * order here is the order of a day's items in the response.
+ */
 const queryToDailyLearningName = {
-  F: 'dafYomi',
-  myomi: 'mishnaYomi',
-  dpy: 'perekYomi',
-  nyomi: 'nachYomi',
-  dty: 'tanakhYomi',
-  dps: 'psalms',
-  d929: '929',
-  dr1: 'rambam1',
-  dr3: 'rambam3',
   dsm: 'seferHaMitzvot',
-  yyomi: 'yerushalmi-vilna',
-  yys: 'yerushalmi-schottenstein',
   dcc: 'chofetzChaim',
   dshl: 'shemiratHaLashon',
   ayd: 'dirshuAmudYomi',
-  dw: 'dafWeeklySunday',
-  dpa: 'pirkeiAvotSummer',
   ahsy: 'arukhHaShulchanYomi',
   dksa: 'kitzurShulchanAruch',
   ddh: 'dirshuDafHalacha',
@@ -29,11 +28,41 @@ const queryToDailyLearningName = {
 };
 
 /**
- * Build a classic-API response of daily learning readings for a date range.
- * Reads `start` and `end` (YYYY-MM-DD) plus per-learning toggle params
- * (e.g. `F=on`) from the URL's search params.
- * @param {URL} url
+ * Render a daily-learning event as a classic-API item, limited to the fields
+ * hebcal-api-go reads. Links carry no utm_* tracking: the caller adds its own.
+ * @param {import('@hebcal/core').Event} ev
+ * @param {string} locale
  * @return {Object}
+ */
+function eventToItem(ev, locale) {
+  const title = ev.renderBrief(locale);
+  const desc = ev.getDesc();
+  const item = {
+    title,
+    date: isoDateString(ev.greg()),
+    category: ev.getCategories()[0],
+  };
+  // The caller falls back to title when title_orig is absent
+  if (title !== desc) {
+    item.title_orig = desc;
+  }
+  item.hebrew = ev.renderBrief('he-x-NoNikud');
+  const link = ev.url();
+  if (link) {
+    item.link = link;
+  }
+  if (ev.memo) {
+    item.memo = ev.memo.normalize();
+  }
+  return item;
+}
+
+/**
+ * Build the daily learning readings for a date range.
+ * Reads `start` and `end` (YYYY-MM-DD) plus per-learning toggle params
+ * (e.g. `dcc=on`) from the URL's search params.
+ * @param {URL} url
+ * @return {{items: Object[]}}
  */
 export function dailyLearning(url) {
   const sp = url.searchParams;
@@ -45,15 +74,13 @@ export function dailyLearning(url) {
       dailyLearning[learningKey] = true;
     }
   }
-  const options = {
+  const locale = sp.get('lg') || 'en';
+  const events = calendar({
     start,
     end,
     noHolidays: true,
     dailyLearning,
-    locale: sp.get('lg') || 'en',
-    il: sp.get('i') === 'on',
-  };
-  const events = calendar(options);
-  const obj = eventsToClassicApi(events, options);
-  return obj;
+    locale,
+  });
+  return { items: events.map((ev) => eventToItem(ev, locale)) };
 }

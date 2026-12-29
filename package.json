@@ -1,6 +1,6 @@
 {
   "name": "readings-svc",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Daily Learning microservice",
   "homepage": "https://github.com/hebcal/readings-svc#readme",
   "bugs": {
@@ -21,9 +21,9 @@
   },
   "dependencies": {
     "@hebcal/core": "^6.17.2",
+    "@hebcal/hdate": "^0.23.3",
     "@hebcal/learning": "^6.13.2",
-    "@hebcal/locales": "^7.0.0",
-    "@hebcal/rest-api": "^7.3.4"
+    "@hebcal/locales": "^7.0.0"
   },
   "devDependencies": {
     "oxlint": "^1.98.0"

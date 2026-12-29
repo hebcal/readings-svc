@@ -94,12 +94,63 @@ test('GET /healthz', async () => {
 });
 
 test('GET /learning', async () => {
-  const res = await get('/learning?start=2026-01-10&end=2026-01-10&F=on');
+  const res = await get('/learning?start=2026-01-10&end=2026-01-10&ayd=on');
   assert.equal(res.status, 200);
-  assert.deepEqual(res.body.range, {start: '2026-01-10', end: '2026-01-10'});
-  assert.equal(res.body.items.length, 1);
-  assert.equal(res.body.items[0].title, 'Zevachim 118');
-  assert.equal(res.body.items[0].category, 'dafyomi');
+  assert.deepEqual(res.body, {
+    items: [{
+      title: 'Pesachim 88b',
+      date: '2026-01-10',
+      category: 'dirshuAmudYomi',
+      hebrew: 'פסחים פ״ח ב',
+      link: 'https://www.sefaria.org/Pesachim.88b?lang=bi',
+    }],
+  });
+});
+
+test('GET /learning includes title_orig and memo', async () => {
+  const res = await get('/learning?start=2026-01-10&end=2026-01-10&dcc=on');
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, {
+    items: [{
+      title: 'Hilchos Rechilus 9.10',
+      date: '2026-01-10',
+      category: 'chofetzChaim',
+      title_orig: 'HilchosRechilus 9.10',
+      hebrew: 'הלכות רכילות 9.10',
+      link: 'https://www.sefaria.org/Chofetz_Chaim%2C_Part_Two%2C_The_Prohibition_Against_Rechilut%2C_Principle_9.10?lang=bi',
+      memo: 'Part Two, The Prohibition Against Rechilut 9.10',
+    }],
+  });
+});
+
+test('GET /learning renders every series, in order', async () => {
+  const codes = ['dtn', 'ddh', 'dksa', 'ahsy', 'ayd', 'dshl', 'dcc', 'dsm'];
+  const query = codes.map((code) => `${code}=1`).join('&');
+  const res = await get(`/learning?start=2026-01-10&end=2026-01-10&${query}`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body.items.map((item) => item.category), [
+    'seferHaMitzvot',
+    'chofetzChaim',
+    'shemiratHaLashon',
+    'dirshuAmudYomi',
+    'arukhHaShulchanYomi',
+    'kitzurShulchanAruch',
+    'dirshuDafHalacha',
+    'tanyaYomi',
+  ]);
+});
+
+test('GET /learning localizes the title', async () => {
+  const res = await get('/learning?start=2026-01-10&end=2026-01-10&ayd=on&lg=he');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.items[0].title, 'פסחים פ״ח ב');
+  assert.equal(res.body.items[0].title_orig, 'Pesachim 88b');
+});
+
+test('GET /learning with no series returns no items', async () => {
+  const res = await get('/learning?start=2026-01-10&end=2026-01-10');
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, {items: []});
 });
 
 test('GET /learning Tanya Yomi', async () => {
@@ -124,7 +175,7 @@ test('invalid input returns 400', async () => {
 
 test('a date before the year 100 returns 400', async () => {
   for (const path of [
-    '/learning?start=0050-02-21&end=0050-12-03&F=on',
+    '/learning?start=0050-02-21&end=0050-12-03&ayd=on',
     '/learning?start=0099-12-31&end=0100-01-02&dcc=1',
   ]) {
     const res = await get(path);
