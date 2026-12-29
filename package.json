@@ -13,6 +13,9 @@
   "license": "BSD-2-Clause",
   "author": "Michael J. Radwin (https://github.com/mjradwin)",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "main": "index.js",
   "scripts": {
     "lint": "oxlint *.js",
@@ -20,10 +23,10 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@hebcal/core": "^6.17.2",
-    "@hebcal/hdate": "^0.23.3",
-    "@hebcal/learning": "^6.13.2",
-    "@hebcal/locales": "^7.0.0"
+    "@hebcal/core": "^7.0.0",
+    "@hebcal/hdate": "^0.24.0",
+    "@hebcal/learning": "^6.14.0",
+    "@hebcal/locales": "^7.1.0"
   },
   "devDependencies": {
     "oxlint": "^1.98.0"

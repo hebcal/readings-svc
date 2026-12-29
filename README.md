@@ -107,7 +107,7 @@ GET /learning?start=2026-01-10&end=2026-01-10&ayd=on
 
 ## Development
 
-Requires Node.js (ESM; the package is `"type": "module"`).
+Requires Node.js 24 or later (ESM; the package is `"type": "module"`).
 
 ```sh
 npm install     # install dependencies
